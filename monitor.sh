@@ -36,7 +36,7 @@ else
 lista_fis_noi=$(ls "$dir_informatii"/lista_fis_$id_director*.txt | tail -n 1)
 lista_fis_vechi=$(ls "$dir_informatii"/lista_fis_$id_director*.txt | tail -n 2 | head -n 1)
 
-sp_nou_disc=$(ls "$dir_informatii"/sp_disc_$id_director_*.txt | tail -n 1)
+sp_nou_disc=$(ls "$dir_informatii"/sp_disc_$id_director*.txt | tail -n 1)
 sp_vechi_disc=$(ls "$dir_informatii"/sp_disc_$id_director*.txt | tail -n 2 | head -n 1)
 
 
@@ -75,8 +75,13 @@ else
   fi
 fi
 
-
-
+if [ "$numar_rapoarte" -gt 3 ]
+  then
+   echo "S-au pastrat ultimele cele mai recente 3 fisiere cu informatii despre '$nume_complet' "
+   echo ""
+   ls -t "$dir_informatii"/lista_fis_$id_director*.txt | tail -n +4 | xargs rm --
+   ls -t "$dir_informatii"/sp_disc_$id_director*.txt | tail -n +4 | xargs rm --
+fi
 
 
 
