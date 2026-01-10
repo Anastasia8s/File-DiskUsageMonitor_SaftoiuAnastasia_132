@@ -11,6 +11,14 @@ dir_analizat="${1:-.}"
 nume_complet=$(realpath "$dir_analizat")
 id_director=$(echo "$nume_complet" | tr '/' '_' )
 
+if [ ! -d "$dir_analizat" ]
+   then
+    echo ""
+    echo "Eroare: Directorul '$dir_analizat' nu exista"
+    echo ""
+    exit 1
+fi
+
 if [ ! -d "$dir_informatii" ]
   then
     mkdir "$dir_informatii"
